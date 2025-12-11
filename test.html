@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Covalent · Dashboard</title>
+<style>
+  :root {
+    --bg: #0e0e12;
+    --card: #16161c;
+    --card-soft: #1d1d24;
+    --border: #2b2b34;
+    --text: #fff;
+    --text-dim: #9d9daa;
+    --accent: #4c8bf5;
+
+    --radius: 18px;
+    --shadow: 0 12px 32px rgba(0, 0, 0, .45);
+    --card-padding: 26px;
+  }
+
+  * {
+    margin: 0; padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    overflow-x: hidden;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 78px;
+    background: #0a0a0d;
+    padding: 20px 12px;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .icon {
+    width: 46px; height: 46px;
+    border-radius: 14px;
+    background: #15151d;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+    color: #aaa;
+    font-size: 20px;
+    cursor: pointer;
+    transition: .25s ease;
+    opacity: 0;
+    animation: fadeUp .6s ease forwards;
+  }
+
+  .icon:hover {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .push { flex: 1; }
+
+  /* MAIN */
+  .main {
+    flex: 1;
+    padding: 40px 60px;
+    overflow-y: auto;
+    position: relative;
+    animation: fadeIn .6s ease forwards;
+  }
+
+  .header-wash {
+    position: absolute;
+    top: 0; left: 78px; right: 0;
+    height: 160px;
+    background: radial-gradient(
+      circle at 20% 0%,
+      rgba(255,255,255,0.08),
+      transparent 70%
+    );
+    opacity: 0.25;
+    pointer-events: none;
+  }
+
+  .title {
+    font-size: 38px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .sub {
+    font-size: 16px;
+    color: var(--text-dim);
+    margin-bottom: 30px;
+  }
+
+  /* CARD BASE */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: var(--card-padding);
+    box-shadow: var(--shadow);
+    transition: transform .28s ease, box-shadow .28s ease;
+    opacity: 0;
+    animation: fadeUp .7s ease forwards;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+  }
+
+  /* TOP ROW */
+  .top-row {
+    display: flex;
+    gap: 26px;
+    margin-bottom: 40px;
+  }
+  .stats-box { flex: 1; }
+  .spotlight { flex: 1.6; }
+  .tools { flex: 1; }
+
+  .stat span {
+    font-size: 28px;
+    font-weight: 700;
+  }
+  .stat { margin-bottom: 16px; }
+
+  .spot-title {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .spot-meta {
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+
+  .tool-btn {
+    background: var(--card-soft);
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    border: 1px solid transparent;
+    transition: .25s ease;
+  }
+  .tool-btn:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  /* SHORTCUT DOCK */
+  .shortcut-dock {
+    display: flex;
+    justify-content: center;
+    gap: 36px;
+    margin: 20px 0 60px 0;
+  }
+
+  .shortcut {
+    text-align: center;
+    cursor: pointer;
+    transition: .25s ease;
+  }
+
+  .shortcut img,
+  .shortcut .plus-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--card-soft);
+    padding: 12px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+
+  .shortcut:hover img,
+  .shortcut:hover .plus-icon {
+    transform: scale(1.35) translateY(-8px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+  }
+
+  .shortcut span {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--text-dim);
+    display: block;
+  }
+
+  .shortcut:hover span {
+    color: white;
+    font-weight: 600;
+  }
+
+  .plus-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    color: white;
+  }
+
+  /* NAV TILES */
+  .nav-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 28px;
+    padding-bottom: 50px;
+  }
+
+  .tile {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 32px 26px;
+    box-shadow: var(--shadow);
+    transition: .28s;
+    opacity: 0;
+    animation: fadeUp .9s ease forwards;
+  }
+  .tile:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+    transform: translateY(-8px);
+  }
+  .tile p { color: var(--text-dim); }
+  .tile:hover p { color: white; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="icon" style="animation-delay:.1s">🏠</div>
+  <div class="icon" style="animation-delay:.2s">📝</div>
+  <div class="icon" style="animation-delay:.3s">📅</div>
+  <div class="icon" style="animation-delay:.4s">📚</div>
+  <div class="icon" style="animation-delay:.5s">⚙️</div>
+
+  <div class="push"></div>
+
+  <div class="icon" style="animation-delay:.6s">⏏</div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+  <div class="header-wash"></div>
+
+  <div class="title">Welcome back, Snow</div>
+  <div class="sub">Your day at a glance.</div>
+
+  <!-- TOP ROW -->
+  <div class="top-row">
+    <div class="card stats-box" style="animation-delay:.2s">
+      <h3>Today</h3>
+      <div class="stat"><span>3</span> Due today</div>
+      <div class="stat"><span style="color:#ff5252">1</span> Overdue</div>
+      <div class="stat"><span>5</span> Upcoming</div>
+    </div>
+
+    <div class="card spotlight" style="animation-delay:.3s">
+      <h3>Focus Task</h3>
+      <div class="spot-title">Algebra Worksheet</div>
+      <div class="spot-meta">Math · High Priority · Due Today</div>
+    </div>
+
+    <div class="card tools" style="animation-delay:.4s">
+      <h3>Quick Tools</h3>
+      <div class="tool-btn">Pomodoro Timer</div>
+      <div class="tool-btn">Grade Calculator</div>
+      <div class="tool-btn">Notes</div>
+      <div class="tool-btn">Schedule</div>
+    </div>
+  </div>
+
+  <!-- SHORTCUT DOCK -->
+  <div class="shortcut-dock">
+    <div class="shortcut">
+      <img src="https://www.gstatic.com/classroom/favicon.ico" alt="Classroom">
+      <span>Classroom</span>
+    </div>
+
+    <div class="shortcut">
+      <img src="https://canvas.instructure.com/favicon.ico" alt="Canvas">
+      <span>Canvas</span>
+    </div>
+
+    <div class="shortcut">
+      <img src="https://mail.google.com/favicon.ico" alt="Email">
+      <span>Email</span>
+    </div>
+
+    <div class="shortcut">
+      <img src="https://ssl.gstatic.com/docs/documents/images/kix-favicon7.ico" alt="Docs">
+      <span>Docs</span>
+    </div>
+
+    <div class="shortcut">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" alt="GPT">
+      <span>ChatGPT</span>
+    </div>
+
+    <div class="shortcut">
+      <div class="plus-icon">+</div>
+      <span>Add</span>
+    </div>
+  </div>
+
+  <!-- NAVIGATION TILES -->
+  <div class="nav-tiles">
+    <div class="tile" style="animation-delay:.5s">
+      <h2>Tasks</h2>
+      <p>View and manage all assignments.</p>
+    </div>
+
+    <div class="tile" style="animation-delay:.55s">
+      <h2>Schedule</h2>
+      <p>Your daily and weekly class layout.</p>
+    </div>
+
+    <div class="tile" style="animation-delay:.6s">
+      <h2>Notes</h2>
+      <p>Organize ideas, reminders, and plans.</p>
+    </div>
+
+    <div class="tile" style="animation-delay:.65s">
+      <h2>Tools</h2>
+      <p>Productivity utilities made for students.</p>
+    </div>
+  </div>
+
+</main>
+</body>
+</html>
